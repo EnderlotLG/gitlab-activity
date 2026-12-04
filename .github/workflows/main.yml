@@ -1,0 +1,17 @@
+name: Sync GitLab Contributions
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sync Contrib Calendar
+        uses: zhgchgli/sync-contrib-calendar-action@main
+        with:
+          gitlab_username: 'fernando_gutierrezs'
+          github_token: ${{ secrets.GH_TOKEN }}
